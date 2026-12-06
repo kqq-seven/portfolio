@@ -1,0 +1,239 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f1e9">
+  <meta name="description" content="你的名字的产品经理作品集：轻应用、公交查询工具、外卖红包匹配 PRD 与企业级 AI Agent 竞品分析。">
+  <title>康祺祺 · 产品作品集</title>
+  <style>
+    :root {
+      --paper: #f5f1e9;
+      --paper-deep: #ebe4d8;
+      --ink: #202824;
+      --muted: #70766f;
+      --line: #d9d3c8;
+      --green: #405c4d;
+      --green-dark: #294336;
+      --orange: #d17754;
+      --card: #fffdf8;
+      --serif: "Iowan Old Style", "Palatino Linotype", "Book Antiqua", "Noto Serif SC", serif;
+      --sans: Inter, "PingFang SC", "Microsoft YaHei", sans-serif;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 86px; }
+    body { margin: 0; color: var(--ink); background: var(--paper); font-family: var(--sans); line-height: 1.65; }
+    a { color: inherit; text-decoration: none; }
+    button { font: inherit; }
+    .grain { position: fixed; inset: 0; pointer-events: none; z-index: 5; opacity: .12; background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.16'/%3E%3C/svg%3E"); }
+    .wrap { width: min(1120px, calc(100% - 48px)); margin: 0 auto; }
+    .topbar { height: 74px; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid var(--line); }
+    .brand { font-family: var(--serif); font-size: 18px; font-weight: 700; letter-spacing: .03em; }
+    .brand small { display: block; margin-top: -3px; color: var(--muted); font: 10px var(--sans); letter-spacing: .2em; text-transform: uppercase; }
+    .nav { display: flex; align-items: center; gap: 30px; font-size: 13px; color: #626a63; }
+    .nav a { transition: color .2s; }
+    .nav a:hover, .nav a.active { color: var(--orange); }
+    .nav-contact { border: 1px solid var(--line); border-radius: 999px; padding: 8px 15px; color: var(--ink) !important; }
+    .hero { min-height: 510px; display: grid; grid-template-columns: 1.2fr .8fr; align-items: center; gap: 44px; padding: 66px 0 78px; }
+    .eyebrow { display: flex; gap: 10px; align-items: center; color: var(--green); font-size: 11px; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; }
+    .eyebrow:before { content: ""; width: 28px; height: 1px; background: var(--orange); }
+    h1 { max-width: 700px; margin: 22px 0 20px; font: 500 clamp(42px, 6vw, 74px)/1.16 var(--serif); letter-spacing: -.045em; }
+    h1 em { color: var(--green); font-style: normal; }
+    .hero-copy { max-width: 570px; color: #626a63; font-size: 16px; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 30px; }
+    .button { display: inline-flex; align-items: center; gap: 10px; padding: 12px 18px; border: 1px solid var(--green-dark); border-radius: 3px; color: #fffdf8; background: var(--green-dark); font-size: 13px; transition: transform .2s, background .2s; }
+    .button:hover { transform: translateY(-2px); background: var(--green); }
+    .button.secondary { color: var(--ink); background: transparent; border-color: var(--line); }
+    .button.secondary:hover { background: var(--card); }
+    .hero-art { position: relative; min-height: 300px; display: grid; place-items: center; }
+    .orbit { width: 260px; aspect-ratio: 1; border: 1px solid #b8c1b4; border-radius: 50%; position: absolute; transform: rotate(-23deg) scaleX(1.35); }
+    .orbit:after { content: ""; position: absolute; width: 9px; height: 9px; background: var(--orange); border-radius: 50%; top: 19px; right: 39px; }
+    .orbit.two { width: 200px; transform: rotate(42deg) scaleX(1.45); border-color: #d3b39c; }
+    .hero-note { position: relative; z-index: 1; width: 238px; padding: 24px 22px; border: 1px solid rgba(45,66,52,.13); background: rgba(255,253,248,.87); box-shadow: 12px 16px 40px rgba(60,56,46,.08); transform: rotate(3deg); }
+    .hero-note .note-label { color: var(--orange); font-size: 10px; letter-spacing: .16em; text-transform: uppercase; }
+    .hero-note p { margin: 12px 0 16px; font: 20px/1.5 var(--serif); }
+    .note-flow { display: flex; gap: 7px; align-items: center; color: var(--muted); font-size: 10px; }
+    .note-flow span { padding: 4px 7px; border-radius: 2px; background: #edf0e9; }
+    .note-flow b { color: var(--orange); font-weight: 400; }
+    .intro { border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); padding: 44px 0; display: grid; grid-template-columns: 1fr 2fr; gap: 42px; }
+    .intro-title { font: 27px var(--serif); }
+    .intro-title small { display: block; color: var(--muted); margin-top: 7px; font: 11px var(--sans); letter-spacing: .14em; }
+    .intro-copy { color: #626a63; font-size: 14px; max-width: 700px; }
+    .intro-copy p { margin: 0 0 14px; }
+    .skill-row { display: flex; flex-wrap: wrap; gap: 7px; }
+    .skill { color: var(--green-dark); border: 1px solid #cbd2c8; border-radius: 99px; padding: 4px 10px; font-size: 11px; }
+    .section-head { display: flex; justify-content: space-between; align-items: end; gap: 24px; margin: 82px 0 32px; }
+    .section-kicker { color: var(--orange); font-size: 11px; letter-spacing: .16em; text-transform: uppercase; }
+    h2 { margin: 8px 0 0; font: 40px/1.2 var(--serif); letter-spacing: -.025em; }
+    .section-head p { max-width: 370px; margin: 0; color: var(--muted); font-size: 13px; }
+    .projects { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+    .project { display: flex; flex-direction: column; min-height: 540px; border: 1px solid var(--line); background: var(--card); transition: box-shadow .25s, transform .25s; }
+    .project:hover { transform: translateY(-3px); box-shadow: 0 14px 36px rgba(50,51,43,.08); }
+    .project-visual { min-height: 220px; overflow: hidden; display: grid; place-items: center; position: relative; background: #e9ece4; }
+    .project:nth-child(2) .project-visual { background: #e8ede9; }
+    .project:nth-child(3) .project-visual { background: #f2e6dc; }
+    .project:nth-child(4) .project-visual { background: #e9e8e1; }
+    .visual-caption { position: absolute; top: 14px; left: 17px; color: rgba(32,40,36,.52); font-size: 10px; letter-spacing: .13em; }
+    .phone { width: 118px; height: 176px; padding: 14px 10px; border: 5px solid #2c3731; border-radius: 17px; background: #fffdf8; box-shadow: 15px 13px 25px rgba(32,40,36,.13); transform: rotate(-5deg); }
+    .phone-bar { height: 5px; width: 30px; margin: 0 auto 12px; border-radius: 9px; background: #dcd9d0; }
+    .phone-title { font: 13px var(--serif); margin-bottom: 9px; }
+    .phone-line { height: 5px; margin: 6px 0; border-radius: 4px; background: #e9e7df; }
+    .phone-line.short { width: 62%; }
+    .phone-block { height: 48px; margin: 10px 0; background: #e5ebe2; border-radius: 6px; }
+    .phone-cta { height: 16px; border-radius: 3px; background: var(--green); }
+    .map-card { width: min(340px, 82%); height: 168px; background: #fbfaf5; border: 1px solid rgba(35,64,48,.15); position: relative; box-shadow: 12px 12px 24px rgba(32,40,36,.09); }
+    .map-card:before, .map-card:after { content: ""; position: absolute; background: #dfe8db; border-radius: 50%; }
+    .map-card:before { width: 72px; height: 72px; right: 28px; top: 23px; }
+    .map-card:after { width: 44px; height: 44px; left: 28px; bottom: 22px; }
+    .map-road { position: absolute; inset: 18px 24px; background: repeating-linear-gradient(140deg, transparent 0 20px, #e8e4d9 21px 25px, transparent 26px 44px); opacity: .9; }
+    .route { position: absolute; width: 180px; height: 79px; left: 64px; top: 44px; border-top: 3px solid #d17754; border-right: 3px solid #d17754; border-radius: 0 70% 0 0; transform: skew(-22deg); }
+    .pin { position: absolute; width: 12px; height: 12px; border: 3px solid white; border-radius: 50%; background: var(--green); box-shadow: 0 0 0 1px var(--green); z-index: 1; }
+    .pin.start { left: 57px; bottom: 48px; }.pin.end { right: 69px; top: 41px; background: var(--orange); box-shadow: 0 0 0 1px var(--orange); }
+    .route-sheet { width: min(340px, 82%); padding: 18px 19px; background: #fffdf9; border: 1px solid rgba(121,79,56,.15); box-shadow: 12px 12px 26px rgba(73,50,35,.11); transform: rotate(2deg); }
+    .route-sheet small { color: #a4694d; font-size: 10px; letter-spacing: .13em; }
+    .route-sheet strong { display: block; margin: 5px 0 12px; font: 20px var(--serif); }
+    .coupon-row { display: flex; align-items: center; justify-content: space-between; padding: 8px 0; border-top: 1px dashed #ddcabb; font-size: 11px; }
+    .coupon-row b { color: #bd6745; font-size: 14px; }
+    .matrix { width: min(340px, 82%); padding: 14px; border: 1px solid #c9c8bb; background: #fffdf8; transform: rotate(-2deg); box-shadow: 12px 14px 25px rgba(32,40,36,.11); }
+    .matrix-head { display: flex; justify-content: space-between; padding: 4px 2px 10px; color: var(--green-dark); font: 15px var(--serif); }
+    .matrix-row { display: grid; grid-template-columns: 1.1fr 1fr 1fr; gap: 5px; margin-top: 5px; }
+    .matrix-row span { min-height: 25px; padding: 5px 6px; background: #f0f1eb; color: #677067; font-size: 8px; }
+    .matrix-row:first-of-type span { color: #fff; background: var(--green); }
+    .project-body { display: flex; flex: 1; flex-direction: column; padding: 23px 25px 22px; }
+    .project-meta { display: flex; justify-content: space-between; gap: 12px; color: var(--muted); font-size: 10px; letter-spacing: .08em; text-transform: uppercase; }
+    .project-meta span:last-child { color: var(--orange); }
+    h3 { margin: 12px 0 9px; font: 25px/1.3 var(--serif); }
+    .project-body > p { margin: 0; color: #6a706a; font-size: 13px; }
+    .project-tags { display: flex; flex-wrap: wrap; gap: 7px; margin: 16px 0 19px; }
+    .project-tags span { color: var(--green-dark); background: #edf0e9; padding: 4px 8px; font-size: 10px; }
+    .project-resources { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin: 0 0 18px; }
+    .project-resources small { color: var(--muted); font-size: 11px; }
+    .project-resources a:focus-visible { outline: 2px solid var(--orange); outline-offset: 4px; }
+    details { margin-top: auto; border-top: 1px solid #e8e3da; }
+    summary { cursor: pointer; list-style: none; padding: 14px 0 0; display: flex; justify-content: space-between; color: var(--green-dark); font-size: 12px; font-weight: 600; }
+    summary::-webkit-details-marker { display: none; }
+    summary:after { content: "+"; color: var(--orange); font-size: 18px; line-height: 1; }
+    details[open] summary:after { content: "−"; }
+    .case-notes { padding: 9px 0 2px; color: #6a706a; font-size: 12px; }
+    .case-notes p { margin: 7px 0; }
+    .case-notes b { color: var(--ink); font-weight: 600; }
+    .placeholder { color: #a4694d; }
+    .approach { margin: 84px 0 0; padding: 50px 0 58px; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+    .approach-grid { display: grid; grid-template-columns: .8fr 1.2fr; gap: 70px; align-items: start; }
+    .approach h2 { max-width: 350px; }
+    .approach-copy { color: #626a63; font-size: 14px; }
+    .approach-copy p { margin-top: 0; }
+    .steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-top: 25px; }
+    .step { padding-top: 12px; border-top: 2px solid var(--green); }
+    .step small { color: var(--orange); font-size: 10px; letter-spacing: .1em; }
+    .step strong { display: block; margin-top: 5px; font: 16px var(--serif); }
+    .step span { color: var(--muted); font-size: 11px; }
+    .contact { padding: 78px 0 72px; display: flex; justify-content: space-between; align-items: end; gap: 30px; }
+    .contact h2 { max-width: 550px; font-size: clamp(34px, 5vw, 54px); }
+    .contact p { color: var(--muted); font-size: 13px; }
+    .contact-card { min-width: 240px; padding: 17px 19px; border: 1px solid var(--line); background: rgba(255,253,248,.68); }
+    .contact-card small { color: var(--muted); display: block; font-size: 10px; letter-spacing: .13em; }
+    .contact-card a { display: inline-block; margin-top: 5px; color: var(--green-dark); font-size: 14px; }
+    footer { border-top: 1px solid var(--line); padding: 18px 0 25px; color: var(--muted); font-size: 10px; display: flex; justify-content: space-between; }
+    .hint { color: #a4694d; }
+    @media (max-width: 760px) {
+      .wrap { width: min(100% - 32px, 600px); }
+      .topbar { height: auto; min-height: 67px; align-items: flex-start; padding: 14px 0; gap: 18px; }
+      .nav { justify-content: flex-end; flex-wrap: wrap; gap: 9px 17px; font-size: 11px; }
+      .nav-contact { padding: 4px 10px; }
+      .hero { min-height: auto; grid-template-columns: 1fr; gap: 12px; padding: 64px 0 58px; }
+      h1 { font-size: clamp(42px, 12vw, 60px); }
+      .hero-art { min-height: 245px; }
+      .orbit { width: 210px; }.orbit.two { width: 165px; }
+      .intro { grid-template-columns: 1fr; gap: 13px; padding: 30px 0; }
+      .section-head { align-items: flex-start; flex-direction: column; margin: 60px 0 24px; }
+      .projects { grid-template-columns: 1fr; gap: 14px; }
+      .project { min-height: 0; }
+      .project-visual { min-height: 210px; }
+      .approach { margin-top: 62px; padding: 40px 0; }
+      .approach-grid { grid-template-columns: 1fr; gap: 25px; }
+      .steps { grid-template-columns: 1fr 1fr; row-gap: 18px; }
+      .contact { align-items: flex-start; flex-direction: column; padding: 57px 0; }
+      footer { gap: 16px; flex-direction: column; }
+    }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *:before, *:after { transition-duration: .01ms !important; } }
+  </style>
+</head>
+<body>
+  <div class="grain" aria-hidden="true"></div>
+  <header class="wrap topbar">
+    <a class="brand" href="#top">你的名字<small>PRODUCT PORTFOLIO</small></a>
+    <nav class="nav" aria-label="主导航">
+      <a href="#about">关于</a><a href="#work">项目</a><a href="#approach">方法</a><a class="nav-contact" href="#contact">联系我 ↗</a>
+    </nav>
+  </header>
+  <main id="top">
+    <section class="wrap hero" aria-labelledby="hero-title">
+      <div>
+        <div class="eyebrow">Product thinking · 作品集</div>
+        <h1 id="hero-title">把问题看清楚，<br><em>再把产品做好。</em></h1>
+        <p class="hero-copy">你好，我是康祺祺，一名关注用户体验与 AI 产品的产品经理候选人。这里记录我如何从真实场景出发，梳理问题、形成判断，并把想法变成可验证的产品方案。</p>
+        <div class="hero-actions"><a class="button" href="#work">浏览项目 <span>↓</span></a><a class="button secondary" href="#about">认识我 <span>↗</span></a></div>
+      </div>
+      <div class="hero-art" aria-label="从用户问题到产品方案的示意图">
+        <div class="orbit"></div><div class="orbit two"></div>
+        <div class="hero-note"><div class="note-label">My way of thinking</div><p>让复杂问题<br>有清楚的下一步。</p><div class="note-flow"><span>观察</span><b>→</b><span>判断</span><b>→</b><span>验证</span></div></div>
+      </div>
+    </section>
+    <section class="wrap intro" id="about">
+      <div class="intro-title">关于我<small>ABOUT THE PRODUCT THINKER</small></div>
+      <div class="intro-copy">
+        <p>我喜欢从具体的使用场景出发，先弄清楚用户真正卡在哪里，再决定应该做什么、为什么值得做。现有项目横跨轻应用、出行工具、消费决策与企业 AI 研究，既有面向用户的产品实践，也有完整的产品文档与分析报告。</p>
+        <p>我希望加入重视用户价值、愿意持续验证的团队，在产品定义、体验设计与跨职能协作中继续成长。</p>
+        <div class="skill-row"><span class="skill">需求拆解</span><span class="skill">产品方案</span><span class="skill">交互与流程</span><span class="skill">PRD</span><span class="skill">竞品研究</span><span class="skill">AI 产品</span></div>
+      </div>
+    </section>
+    <section class="wrap" id="work">
+      <div class="section-head"><div><div class="section-kicker">Selected work · 01—04</div><h2>项目与实践</h2></div><p>四个不同尺度的问题：从一款小应用，到出行和消费决策，再到企业级 AI 产品研究。</p></div>
+      <div class="projects">
+        <article class="project" id="project-app">
+          <div class="project-visual"><span class="visual-caption">01 / SMALL APPLICATION</span><div class="phone"><div class="phone-bar"></div><div class="phone-title">轻应用名称</div><div class="phone-line"></div><div class="phone-line short"></div><div class="phone-block"></div><div class="phone-line"></div><div class="phone-cta"></div></div></div>
+          <div class="project-body"><div class="project-meta"><span>应用实践 · C 端</span><span>小程序 / Web</span></div><h3>一款轻量的小应用</h3><p>围绕一个具体使用场景打造的小程序或 Web 小应用。补充项目背景、目标用户与核心体验后，可以展示你如何把日常需求转成清楚、顺手的使用流程。</p><div class="project-tags"><span>场景洞察</span><span>功能设计</span><span>产品落地</span></div>
+            <details><summary>展开项目说明</summary><div class="case-notes"><p><b>项目背景</b> <span class="placeholder">补充：用户是谁、遇到什么问题、为什么做这个应用。</span></p><p><b>你的工作</b> <span class="placeholder">补充：你负责的产品、设计、开发或协作部分。</span></p><p><b>过程与结果</b> <span class="placeholder">补充：关键取舍、核心页面，以及真实验证或使用反馈。</span></p><p><b>项目材料</b> <span class="placeholder">添加原型、体验地址或项目截图链接。</span></p></div></details>
+          </div>
+        </article>
+        <article class="project" id="project-bus">
+          <div class="project-visual"><span class="visual-caption">02 / TRANSIT FINDER</span><div class="map-card"><div class="map-road"></div><div class="route"></div><i class="pin start"></i><i class="pin end"></i></div></div>
+          <div class="project-body"><div class="project-meta"><span>出行工具 · Web</span><span>工具产品</span></div><h3>公交线路查找小工具</h3><p>一个网页端的公交查找工具，帮助用户更直接地找到所需线路。项目页可以聚焦查询流程、信息呈现方式，以及你如何处理路线数据和结果可信度。</p><div class="project-tags"><span>出行场景</span><span>信息检索</span><span>Web 工具</span></div>
+            <details><summary>展开项目说明</summary><div class="case-notes"><p><b>项目背景</b> <span class="placeholder">补充：服务城市、目标用户与原有查询方式的痛点。</span></p><p><b>方案重点</b> <span class="placeholder">补充：输入方式、线路筛选、站点信息和结果排序逻辑。</span></p><p><b>实现与验证</b> <span class="placeholder">补充：数据来源、技术边界，以及你实际做过的验证。</span></p><p><b>项目材料</b> <span class="placeholder">添加在线体验地址或关键流程截图。</span></p></div></details>
+          </div>
+        </article>
+        <article class="project" id="project-coupon">
+          <div class="project-visual"><span class="visual-caption">03 / COUPON MATCHING</span><div class="route-sheet"><small>PRODUCT REQUIREMENT</small><strong>红包，怎么用最划算？</strong><div class="coupon-row"><span>满 30 减 8</span><b>推荐</b></div><div class="coupon-row"><span>满 25 减 5</span><b>备选</b></div></div></div>
+          <div class="project-body"><div class="project-meta"><span>消费决策 · PRD</span><span>产品方案</span></div><h3>外卖红包自动匹配最优方案</h3><p>围绕“手上有多个红包，点单时很难快速判断怎么用更划算”设计的产品方案。通过自动匹配，帮助用户更省心地找到适合当前订单的红包组合。</p><div class="project-tags"><span>规则设计</span><span>决策体验</span><span>需求文档</span></div>
+            <div class="project-resources"><a class="button" href="./files/takeaway-coupon-prd.docx" download="外卖红包自动匹配最优PRD.docx">下载完整 PRD ↓</a><small>Word 文档 · DOCX</small></div>
+            <details><summary>展开项目说明</summary><div class="case-notes"><p><b>用户问题</b> <span class="placeholder">补充：红包规则复杂在哪里，用户在哪一步最容易放弃或选错。</span></p><p><b>核心方案</b> <span class="placeholder">补充：红包收集、适用判断、最优组合与推荐解释。</span></p><p><b>边界与验收</b> <span class="placeholder">补充：不可叠加、门槛、配送费等规则，以及验收标准。</span></p><p><b>项目材料</b> 完整 PRD 已提供，可通过上方按钮下载。</p></div></details>
+          </div>
+        </article>
+        <article class="project" id="project-agent">
+          <div class="project-visual"><span class="visual-caption">04 / ENTERPRISE AI AGENT</span><div class="matrix"><div class="matrix-head"><span>AI Agent 竞品观察</span><span>RESEARCH</span></div><div class="matrix-row"><span>分析维度</span><span>产品 A</span><span>产品 B</span></div><div class="matrix-row"><span>任务完成</span><span>能力待补充</span><span>能力待补充</span></div><div class="matrix-row"><span>企业集成</span><span>能力待补充</span><span>能力待补充</span></div><div class="matrix-row"><span>使用边界</span><span>能力待补充</span><span>能力待补充</span></div></div></div>
+          <div class="project-body"><div class="project-meta"><span>企业服务 · AI 产品</span><span>竞品分析</span></div><h3>企业级 AI Agent 竞品分析</h3><p>面向企业级 AI Agent 产品的竞品研究报告。把市场与产品能力梳理清楚，再提炼值得关注的差异点与产品机会，体现你对复杂产品问题的结构化分析能力。</p><div class="project-tags"><span>企业级 AI</span><span>竞品矩阵</span><span>产品洞察</span></div>
+            <div class="project-resources"><a class="button" href="./files/enterprise-ai-agent-analysis.pdf" target="_blank" rel="noopener">查看竞品分析报告 ↗</a><a class="button secondary" href="./files/enterprise-ai-agent-analysis.pdf" download="企业级AI_Agent竞品分析报告.pdf">下载 PDF ↓</a></div>
+            <details><summary>展开项目说明</summary><div class="case-notes"><p><b>研究目标</b> <span class="placeholder">补充：报告希望回答的核心问题，以及目标读者。</span></p><p><b>研究范围</b> <span class="placeholder">补充：竞品名单、信息来源和实际使用的分析维度。</span></p><p><b>关键发现</b> <span class="placeholder">补充：最重要的洞察、判断依据和对产品方向的启发。</span></p><p><b>项目材料</b> 完整 PDF 报告已提供，可通过上方按钮查看或下载。</p></div></details>
+          </div>
+        </article>
+      </div>
+    </section>
+    <section class="wrap approach" id="approach">
+      <div class="approach-grid"><div><div class="section-kicker">How I work</div><h2>先把问题想明白，再决定做什么。</h2></div><div class="approach-copy"><p>我习惯让每个方案都能回答三个问题：用户为什么需要它，为什么这样设计，以及我们怎样知道它真的有用。不同项目的过程不尽相同，但都会尽量把判断和证据讲清楚。</p><div class="steps"><div class="step"><small>01 / LISTEN</small><strong>理解场景</strong><span>看见用户真正的任务</span></div><div class="step"><small>02 / FRAME</small><strong>定义问题</strong><span>找到关键矛盾与边界</span></div><div class="step"><small>03 / DESIGN</small><strong>形成方案</strong><span>设计流程、规则与体验</span></div><div class="step"><small>04 / LEARN</small><strong>验证迭代</strong><span>用反馈校准下一步</span></div></div></div></div>
+    </section>
+    <section class="wrap contact" id="contact"><div><div class="section-kicker">Open to opportunities</div><h2>一起把有价值的想法，做成真正好用的产品。</h2><p>期待产品经理、AI 产品相关的实习或全职机会。</p></div><div class="contact-card"><small>CONTACT / 邮箱</small><a href="mailto:你的邮箱">你的邮箱 ↗</a><small class="hint">请替换为你的常用邮箱</small></div></section>
+  </main>
+  <footer class="wrap"><span>© 2026 你的名字 · 产品经理作品集</span><span>Made with curiosity & care</span></footer>
+  <script>
+    const links = [...document.querySelectorAll('.nav a[href^="#"]')];
+    const sections = links.map(link => document.querySelector(link.getAttribute('href'))).filter(Boolean);
+    const observer = new IntersectionObserver(entries => {
+      for (const entry of entries) if (entry.isIntersecting) {
+        links.forEach(link => link.classList.toggle('active', link.hash === `#${entry.target.id}`));
+      }
+    }, { rootMargin: '-25% 0px -65% 0px' });
+    sections.forEach(section => observer.observe(section));
+  </script>
+</body>
+</html>
